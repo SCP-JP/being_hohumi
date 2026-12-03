@@ -453,7 +453,7 @@ class ThreadKeeper(commands.Cog, name="Thread管理用cog"):
     @app_commands.command(
         name="maintenance_this_thread", description="このスレッドを保守対象に設定します"
     )
-    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.default_permissions(ban_members=True)
     @app_commands.guild_only()
     async def maintenance_this_thread(
         self, interaction: discord.Interaction, tf: bool = True
@@ -466,7 +466,7 @@ class ThreadKeeper(commands.Cog, name="Thread管理用cog"):
         description="このサーバーに今後作成されるスレッドを保守します",
     )
     @app_commands.guild_only()
-    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.default_permissions(ban_members=True)
     async def full_maintenance(self, interaction: discord.Interaction, tf: bool = True):
         """このサーバーの新規作成されるスレッドを保守するようにするコマンド"""
         await self.thread_commands.full_maintenance_command(interaction, tf)
@@ -474,7 +474,7 @@ class ThreadKeeper(commands.Cog, name="Thread管理用cog"):
     @commands.command(
         name="resister_notify", description="スレッドに自動参加するroleを登録します"
     )
-    @commands.has_permissions(manage_guild=True)
+    @commands.has_permissions(ban_members=True)
     @commands.guild_only()
     async def resister_notify(self, ctx: commands.Context, *bot_role: discord.Role):
         """スレッド作成時に自動参加するbot_roleを設定するコマンド"""
@@ -484,7 +484,7 @@ class ThreadKeeper(commands.Cog, name="Thread管理用cog"):
         name="remove_notify",
         description="スレッドに自動参加する役職を全削除するコマンド",
     )
-    @commands.has_permissions(manage_guild=True)
+    @commands.has_permissions(ban_members=True)
     @commands.guild_only()
     async def remove_notify(self, ctx: commands.Context):
         if ctx.guild is None:
@@ -539,7 +539,7 @@ class ThreadKeeper(commands.Cog, name="Thread管理用cog"):
         description="スレッドの内部状態を表示します（診断用）",
     )
     @app_commands.describe(thread_id="調査するスレッドのID")
-    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.default_permissions(ban_members=True)
     @app_commands.guild_only()
     async def thread_info(self, interaction: discord.Interaction, thread_id: str):
         """スレッドの内部状態を表示する診断コマンド"""
@@ -550,7 +550,7 @@ class ThreadKeeper(commands.Cog, name="Thread管理用cog"):
         description="閉架済みだがアーカイブされていないスレッドを一覧表示します",
     )
     @app_commands.describe(execute="Trueにすると対象スレッドをアーカイブします")
-    @app_commands.default_permissions(manage_guild=True)
+    @app_commands.default_permissions(ban_members=True)
     @app_commands.guild_only()
     async def close_stale(
         self, interaction: discord.Interaction, execute: bool = False
@@ -562,7 +562,7 @@ class ThreadKeeper(commands.Cog, name="Thread管理用cog"):
         name="reinvite_notify_roles",
         description="このスレッドの自動参加役職を再招待します",
     )
-    @commands.has_permissions(manage_guild=True)
+    @app_commands.default_permissions(manage_guild=True)
     @app_commands.guild_only()
     async def reinvite_notify_roles(self, interaction: discord.Interaction):
         """このスレッドの自動参加役職を再招待するスラッシュコマンド"""
@@ -613,7 +613,7 @@ class ThreadKeeper(commands.Cog, name="Thread管理用cog"):
     @app_commands.describe(
         delete_all="既存の自動参加役職を全て削除する（デフォルト: False）"
     )
-    @commands.has_permissions(manage_guild=True)
+    @app_commands.default_permissions(manage_guild=True)
     @app_commands.guild_only()
     async def set_notify_roles(
         self, interaction: discord.Interaction, delete_all: bool = False
@@ -632,7 +632,7 @@ class ThreadKeeper(commands.Cog, name="Thread管理用cog"):
         name="reinvite_notify_roles_all",
         description="このサーバー内の全スレッドの自動参加役職を再招待します",
     )
-    @commands.has_permissions(manage_guild=True)
+    @app_commands.default_permissions(manage_guild=True)
     @app_commands.guild_only()
     async def reinvite_notify_roles_all(self, interaction: discord.Interaction):
         """このサーバー内の全スレッドの自動参加役職を再招待するスラッシュコマンド"""
